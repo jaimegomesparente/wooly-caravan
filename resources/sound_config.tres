@@ -1,6 +1,36 @@
-[gd_resource type="Resource" script_class="SoundConfig" format=3]
+[gd_resource type="Resource" script_class="SoundConfig" load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://resources/sound_config.gd" id="1_script"]
+[ext_resource type="Script" path="res://resources/sound_tuning.gd" id="2_tuning"]
+
+[sub_resource type="Resource" id="clod_crumble"]
+script = ExtResource("2_tuning")
+name = &"clod_crumble"
+
+[sub_resource type="Resource" id="die"]
+script = ExtResource("2_tuning")
+name = &"die"
+
+[sub_resource type="Resource" id="dog_bark"]
+script = ExtResource("2_tuning")
+name = &"dog_bark"
+
+[sub_resource type="Resource" id="eagle_scream"]
+script = ExtResource("2_tuning")
+name = &"eagle_scream"
+
+[sub_resource type="Resource" id="sheep_bleat"]
+script = ExtResource("2_tuning")
+name = &"sheep_bleat"
+
+[sub_resource type="Resource" id="throw"]
+script = ExtResource("2_tuning")
+name = &"throw"
+
+[sub_resource type="Resource" id="wolf_howl"]
+script = ExtResource("2_tuning")
+name = &"wolf_howl"
 
 [resource]
 script = ExtResource("1_script")
+sounds = Array[ExtResource("2_tuning")]([SubResource("clod_crumble"), SubResource("die"), SubResource("dog_bark"), SubResource("eagle_scream"), SubResource("sheep_bleat"), SubResource("throw"), SubResource("wolf_howl")])
