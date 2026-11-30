@@ -19,6 +19,8 @@ const FADE_TIME := 0.2
 ## Delay between two cards coming in, left to right (s): long enough for each `card_reveal`
 ## sound to be heard on its own.
 @export var card_stagger: float = 0.25
+## Delay (s) before the first card comes in.
+@export var first_card_delay: float = 0.25
 
 ## True when opened with P during a trip.
 var _testing: bool = false
@@ -71,7 +73,7 @@ func _show(title: String, powers: Array[PowerData]) -> void:
 			power_card.setup(power)
 			power_card.pressed.connect(_choose.bind(power, power_card))
 			_cards.add_child(power_card)
-			power_card.appear(i * card_stagger)
+			power_card.appear(first_card_delay + i * card_stagger)
 			continue
 		# Every power at once (P): plain buttons with its name, cards would not fit on screen.
 		var card := Button.new()
