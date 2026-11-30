@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="SoundConfig" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="SoundConfig" format=3 uid="uid://d22ly1bt0fas6"]
 
-[ext_resource type="Script" path="res://resources/sound_config.gd" id="1_script"]
-[ext_resource type="Script" path="res://resources/sound_tuning.gd" id="2_tuning"]
+[ext_resource type="Script" uid="uid://p6iwm43hwdbl" path="res://resources/sound_config.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d3vvf2rvpvpp2" path="res://resources/sound_tuning.gd" id="2_tuning"]
 
 [sub_resource type="Resource" id="clod_crumble"]
 script = ExtResource("2_tuning")
@@ -18,10 +18,12 @@ name = &"dog_bark"
 [sub_resource type="Resource" id="eagle_scream"]
 script = ExtResource("2_tuning")
 name = &"eagle_scream"
+volume_db = -4.0
 
 [sub_resource type="Resource" id="sheep_bleat"]
 script = ExtResource("2_tuning")
 name = &"sheep_bleat"
+volume_db = -3.0
 
 [sub_resource type="Resource" id="throw"]
 script = ExtResource("2_tuning")
@@ -30,7 +32,26 @@ name = &"throw"
 [sub_resource type="Resource" id="wolf_howl"]
 script = ExtResource("2_tuning")
 name = &"wolf_howl"
+volume_db = -8.0
+
+[sub_resource type="Resource" id="Resource_hgwnb"]
+script = ExtResource("2_tuning")
+name = &"card_reveal"
+volume_db = -17.5
+metadata/_custom_type_script = "uid://d3vvf2rvpvpp2"
+
+[sub_resource type="Resource" id="Resource_flikg"]
+script = ExtResource("2_tuning")
+name = &"card_took"
+volume_db = -8.0
+metadata/_custom_type_script = "uid://d3vvf2rvpvpp2"
+
+[sub_resource type="Resource" id="Resource_gh37n"]
+script = ExtResource("2_tuning")
+name = &"cash"
+volume_db = -15.0
+metadata/_custom_type_script = "uid://d3vvf2rvpvpp2"
 
 [resource]
 script = ExtResource("1_script")
-sounds = Array[ExtResource("2_tuning")]([SubResource("clod_crumble"), SubResource("die"), SubResource("dog_bark"), SubResource("eagle_scream"), SubResource("sheep_bleat"), SubResource("throw"), SubResource("wolf_howl")])
+sounds = Array[ExtResource("2_tuning")]([SubResource("clod_crumble"), SubResource("die"), SubResource("dog_bark"), SubResource("eagle_scream"), SubResource("sheep_bleat"), SubResource("throw"), SubResource("wolf_howl"), SubResource("Resource_hgwnb"), SubResource("Resource_flikg"), SubResource("Resource_gh37n")])
