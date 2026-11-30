@@ -3,8 +3,6 @@
 [ext_resource type="Script" path="res://effects/crumble.gd" id="1_script"]
 
 [node name="Crumble" type="CPUParticles2D"]
-z_index = 3
-z_as_relative = false
 emitting = false
 amount = 6
 lifetime = 0.45

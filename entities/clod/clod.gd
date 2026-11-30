@@ -137,7 +137,12 @@ func _crumble() -> void:
 		return
 	if crumble_scene:
 		var crumble := crumble_scene.instantiate() as Node2D
-		# Placed before entering the tree, so the burst starts at the right spot.
-		crumble.position = position - Vector2(0, _height)
+		# Placed before entering the tree, so the burst starts at the right spot: on the ground below
+		# the clod, starting as high as it was, so it is sorted in depth there like the clod.
+		crumble.position = position
+		if crumble is Crumble:
+			(crumble as Crumble).height = _height
+		else:
+			crumble.position.y -= _height
 		add_sibling(crumble)
 	queue_free()

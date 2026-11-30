@@ -6,7 +6,8 @@ extends Node2D
 ## not snapped to the pixel grid, from the shepherd's position interpolated between physics ticks
 ## (as the engine draws him), so it moves smoothly with the sprites. Each dot and cross is a small
 ## node at its point on the ground, drawn as high as the clod would fly there: sorted in depth like
-## the clod, a tree in front hides it. Built in code by Main; the crosshair itself is `Crosshair`.
+## the clod, a tree in front hides it, by day and by night (under the night's veil, lit by the
+## lantern like the clod). Built in code by Main; the crosshair itself is `Crosshair`.
 
 ## Clod color, for the dots and the landing marks.
 const COLOR := Color("5b2f1a")
@@ -51,9 +52,6 @@ func _init() -> void:
 	y_sort_enabled = true
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# At night, above the night's veil (no tree hides them then).
-	if Night.active:
-		z_index = Night.MARKS_Z
 
 
 func _physics_process(_delta: float) -> void:
