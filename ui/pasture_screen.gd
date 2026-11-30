@@ -13,10 +13,12 @@ const CHOICES := 3
 ## Size (px) of a button of the testing choice (P).
 const CARD_SIZE := Vector2(96, 20)
 const CARD_SCENE: PackedScene = preload("res://ui/power_card.tscn")
-## Delay between two cards coming in, left to right (s).
-const CARD_STAGGER := 0.1
 ## Time (s) of the veil's and the title's fades.
 const FADE_TIME := 0.2
+
+## Delay between two cards coming in, left to right (s): about the length of the `card_reveal`
+## sound, so each card is heard on its own.
+@export var card_stagger: float = 0.5
 
 ## True when opened with P during a trip.
 var _testing: bool = false
@@ -69,7 +71,7 @@ func _show(title: String, powers: Array[PowerData]) -> void:
 			power_card.setup(power)
 			power_card.pressed.connect(_choose.bind(power, power_card))
 			_cards.add_child(power_card)
-			power_card.appear(i * CARD_STAGGER)
+			power_card.appear(i * card_stagger)
 			continue
 		# Every power at once (P): plain buttons with its name, cards would not fit on screen.
 		var card := Button.new()
