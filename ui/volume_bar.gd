@@ -69,4 +69,4 @@ func _set_level(level: int) -> void:
 	Sound.set_volume(bus, level)
 	queue_redraw()
 	if bus == &"Sfx":
-		Sound.play(&"click")
+		Sound.play(&"ui_click")

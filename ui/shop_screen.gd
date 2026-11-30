@@ -122,6 +122,6 @@ func _card_tween(card: Button) -> Tween:
 
 
 func _close() -> void:
-	Sound.play(&"click")
+	Sound.play(&"ui_click")
 	visible = false
 	closed.emit()

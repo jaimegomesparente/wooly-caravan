@@ -83,7 +83,7 @@ func _close() -> void:
 	if _closing:
 		return
 	_closing = true
-	Sound.play(&"click")
+	Sound.play(&"ui_click")
 	_continue.disabled = true
 	closed.emit()
 	var fade := create_tween().set_parallel()

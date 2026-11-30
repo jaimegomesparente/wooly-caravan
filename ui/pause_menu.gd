@@ -21,7 +21,7 @@ var _leaving: bool = false
 func _ready() -> void:
 	visible = false
 	_resume.pressed.connect(func() -> void:
-		Sound.play(&"click")
+		Sound.play(&"ui_click")
 		close())
 	_settings_button.pressed.connect(_show_settings.bind(true))
 	_back.pressed.connect(_show_settings.bind(false))
@@ -57,7 +57,7 @@ func close() -> void:
 
 
 func _show_settings(shown: bool) -> void:
-	Sound.play(&"click")
+	Sound.play(&"ui_click")
 	_settings.visible = shown
 	_buttons.visible = not shown
 
@@ -66,5 +66,5 @@ func _leave(action: Callable) -> void:
 	if _leaving:
 		return
 	_leaving = true
-	Sound.play(&"click")
+	Sound.play(&"ui_click")
 	action.call()

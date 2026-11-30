@@ -86,6 +86,11 @@ func play(sound_name: StringName, at: Variant = null) -> void:
 	player.call(&"play")
 
 
+## True when the music `music_name` has a file.
+func has_music(music_name: StringName) -> bool:
+	return not _find(SoundConfig.MUSIC_DIR + music_name).is_empty()
+
+
 ## Crossfades to the music `music_name`, looped; nothing changes if it is already playing or has
 ## no file.
 func play_music(music_name: StringName) -> void:

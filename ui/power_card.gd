@@ -125,6 +125,7 @@ func appear(delay: float) -> void:
 	_tween.tween_method(_set_rise, APPEAR_RISE, 0.0, APPEAR_TIME).set_delay(delay) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, ^"modulate:a", 1.0, APPEAR_TIME * 0.6).set_delay(delay)
+	_tween.tween_callback(Sound.play.bind(&"card_reveal")).set_delay(delay)
 	_tween.chain().tween_callback(func() -> void: mouse_filter = Control.MOUSE_FILTER_STOP)
 
 
