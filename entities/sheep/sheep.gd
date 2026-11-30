@@ -131,6 +131,8 @@ var _hop_distance: float = 0.0
 ## Time (s) left showing the "!", and before it can show again.
 var _alert_timer: float = 0.0
 var _alert_cooldown: float = 0.0
+## Time (s) until it bleats.
+var _bleat_timer: float = 0.0
 ## Time (s) left before a hop of joy starts, and of the hop.
 var _joy_delay: float = 0.0
 var _joy_timer: float = 0.0
@@ -157,6 +159,8 @@ func _ready() -> void:
 	_heading = randf() * TAU
 	_set_facing_left(cos(_heading) < 0.0)
 	_think_timer = randf_range(0.0, config.think_interval_max)
+	# From any point of its first wait, so the flock does not bleat all at once.
+	_bleat_timer = randf_range(0.0, config.bleat_interval_max)
 	_sprite.animation_finished.connect(_on_animation_finished)
 	_marks = Node2D.new()
 	_marks.z_as_relative = false
@@ -179,6 +183,7 @@ func _physics_process(delta: float) -> void:
 	_butt_timer = maxf(_butt_timer - delta, 0.0)
 	_alert_timer = maxf(_alert_timer - delta, 0.0)
 	_alert_cooldown = maxf(_alert_cooldown - delta, 0.0)
+	_bleat_step(delta)
 	if _joy_delay > 0.0:
 		_joy_delay -= delta
 		if _joy_delay <= 0.0:
@@ -278,10 +283,22 @@ func _temper(direction: float) -> float:
 	return 1.0 + config.temperament_strength * _boldness * direction
 
 
+## Bleats now and then (bleat_interval_min to bleat_interval_max seconds apart), except while caught.
+func _bleat_step(delta: float) -> void:
+	if config.bleat_interval_max <= 0.0:
+		return
+	_bleat_timer -= delta
+	if _bleat_timer > 0.0:
+		return
+	_bleat_timer = randf_range(config.bleat_interval_min, config.bleat_interval_max)
+	if _captor == null:
+		Sound.play(&"sheep_bleat", global_position)
+
+
 ## Called by an enemy that grabs this sheep: it leaves the flock until released. Lifted off the
 ## ground (`hang()`), it has no shadow.
 func capture(by: Node2D, lifted: bool = false) -> void:
-	Sound.play(&"sheep_bleat", global_position)
+	Sound.play(&"sheep_caught", global_position)
 	_captor = by
 	if lifted:
 		_shadow.visible = false

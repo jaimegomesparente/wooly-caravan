@@ -110,6 +110,12 @@ extends Resource
 ## close (px).
 @export var stray_join_radius: float = 40.0
 
+@export_group("Voice")
+## Each sheep bleats now and then, once every bleat_interval_min to bleat_interval_max seconds
+## (drawn anew after each bleat; 0 for the max: never). A caught sheep keeps quiet.
+@export var bleat_interval_min: float = 20.0
+@export var bleat_interval_max: float = 60.0
+
 @export_group("Wool")
 ## Chance, at the end of each graze, that a shorn sheep gets its wool back.
 @export_range(0.0, 1.0) var regrow_chance: float = 0.1
