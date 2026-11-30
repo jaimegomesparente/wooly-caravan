@@ -123,21 +123,23 @@ func _open_trip() -> void:
 		_pasture.show_opening()
 		await _pasture.chosen
 	_map.chosen.connect(_shearing.leave)
-	_pasture.chosen.connect(_shop.open)
+	_pasture.chosen.connect(_shearing.start)
+	_shearing.shorn.connect(_shop.open)
 	var banner := TripBanner.new()
 	add_child(banner)
 	banner.play(_trip_label.text + (" - Night" if Night.active else ""))
 	_hud.flash()
 
 
-## A flock that arrives on the pasture is shorn and shown the trip report, then a power is chosen,
-## recruits bought and the next trip picked on the map. The run is over once no sheep is left.
+## A flock that arrives on the pasture is shown the trip report, then a power is chosen, the flock
+## shorn, recruits bought and the next trip picked on the map. The run is over once no sheep is
+## left.
 func _on_trip_finished(arrived: bool, _saved: int, _total: int) -> void:
 	if arrived:
 		Sound.play_music(&"pasture")
 		_hud.pinned = true
-		_shearing.shorn.connect(_report.show_report.bind(_trip), CONNECT_ONE_SHOT)
-		_shearing.start()
+		_shearing.arrive()
+		_report.show_report(_trip)
 	else:
 		Sound.play_music(&"defeat")
 		get_tree().paused = true

@@ -23,7 +23,10 @@ const AIM_MARGIN := 2.0
 ## Past positions, oldest first. The front sheep walk along it instead of cutting toward him.
 var _trail: PackedVector2Array = []
 var _throw_timer: float = 0.0
-## On the pasture between two trips: stands still and takes no input.
+## A throw asked since the last tick: a click no control took (`_unhandled_input`), so clicking a
+## button on the pasture throws nothing.
+var _throw_asked: bool = false
+## On the title menu: stands still and takes no input.
 var resting: bool = false
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -54,9 +57,15 @@ func _physics_process(delta: float) -> void:
 		play_call()
 		dog_mode_called.emit()
 	_throw_timer = maxf(_throw_timer - delta, 0.0)
-	if Input.is_action_just_pressed("throw") and _throw_timer <= 0.0 and clod_scene and crook:
+	if _throw_asked and _throw_timer <= 0.0 and clod_scene and crook:
 		_throw(get_global_mouse_position())
+	_throw_asked = false
 	_update_animation()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("throw") and not resting:
+		_throw_asked = true
 
 
 ## clod_count clods lobbed from the crook at `landing_spots(aim(mouse))`; turns toward it (walking

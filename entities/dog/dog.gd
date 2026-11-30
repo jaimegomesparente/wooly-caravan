@@ -55,7 +55,7 @@ var _mode_icon_timer: float = 0.0
 var _goal: Vector2
 var _heading: float = 0.0
 var _speed: float = 0.0
-## On the pasture between two trips: stops where it is and waits.
+## On the title menu: stops where it is and waits.
 var resting: bool = false
 ## Draws the mode's icon above everything in the world, the night's veil included.
 var _marks: Node2D

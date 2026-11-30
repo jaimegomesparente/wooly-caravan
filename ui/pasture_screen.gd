@@ -89,9 +89,8 @@ func _show(title: String, powers: Array[PowerData]) -> void:
 	visible = true
 
 
-## The power applies at once; the cards go away, then the screen hides. Once the choice between two
-## trips is made, the veil stays (the shop opens over the same one); otherwise it fades out and the
-## game goes on.
+## The power applies at once; the cards go away, the veil fades out (P: with them), then the screen
+## hides and the game goes on (the shearing, between two trips).
 func _choose(power: PowerData, card: Button) -> void:
 	if _closing:
 		return
@@ -109,11 +108,9 @@ func _choose(power: PowerData, card: Button) -> void:
 	if _testing:
 		fade.tween_property(_cards, ^"modulate:a", 0.0, PowerCard.LEAVE_TIME)
 		fade.tween_property(_veil, ^"modulate:a", 0.0, PowerCard.LEAVE_TIME)
-	elif _opening:
-		fade.tween_interval(PowerCard.LEAVE_TOTAL)
-		fade.chain().tween_property(_veil, ^"modulate:a", 0.0, FADE_TIME)
 	else:
 		fade.tween_interval(PowerCard.LEAVE_TOTAL)
+		fade.chain().tween_property(_veil, ^"modulate:a", 0.0, FADE_TIME)
 	await fade.finished
 	visible = false
 	_cards.modulate.a = 1.0

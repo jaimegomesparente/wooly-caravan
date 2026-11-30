@@ -1,15 +1,15 @@
 class_name ShopScreen
 extends CanvasLayer
-## On the pasture, after the power is chosen: wool buys recruits that join the flock at once, or
+## On the pasture, once the flock is shorn: wool buys recruits that join the flock at once, or
 ## turns a sheep into a ram (`bought`). Each offer can be bought again while the wool lasts; Continue hides the screen
-## (`closed`). Its offers fade in; one bought hops, one too dear is greyed and, clicked, shakes and
+## (`closed`). Its veil and offers fade in; one bought hops, one too dear is greyed and, clicked, shakes and
 ## flashes red.
 
 signal bought(item: StringName)
 signal closed
 
 const CARD_SIZE := Vector2(64, 32)
-## Time (s) of the offers' fade in.
+## Time (s) of the veil's and the offers' fade in.
 const FADE_TIME := 0.2
 ## Tint of an offer the wool cannot pay for, and its flash when clicked anyway.
 const POOR_TINT := Color(0.6, 0.6, 0.6)
@@ -26,6 +26,7 @@ const HOP_TIME := 0.15
 @export var lamb_price: int = 5
 @export var ram_price: int = 15
 
+@onready var _veil: CanvasItem = $Veil
 @onready var _center: Control = $Center
 @onready var _title: Label = %Title
 @onready var _cards: GridContainer = %Cards
@@ -44,8 +45,11 @@ func open() -> void:
 	_add_offer(&"lamb", "Lamb", lamb_price)
 	_add_offer(&"ram", "Ram", ram_price)
 	_refresh()
+	_veil.modulate.a = 0.0
 	_center.modulate.a = 0.0
-	create_tween().tween_property(_center, ^"modulate:a", 1.0, FADE_TIME)
+	var fade := create_tween().set_parallel()
+	fade.tween_property(_veil, ^"modulate:a", 1.0, FADE_TIME)
+	fade.tween_property(_center, ^"modulate:a", 1.0, FADE_TIME)
 	visible = true
 
 

@@ -1,10 +1,12 @@
 class_name Shearing
 extends Node
-## On the pasture between two trips. The flock hops for joy; the lambs old enough grow into sheep (a burst of fluff), then
-## the flock is shorn one sheep at a time (not the lambs nor the rams), left to right, faster and faster: a burst of fluff, the sheep turns shorn, and its wool flies to the counter (`shorn`
-## once all are done). While the power is chosen and recruits are bought the wool may grow back as
-## the sheep graze; once the shop is left (`leave`), the next trip starts. Meanwhile the shepherd and the dog stand still, the
-## enemies left run off and no attack comes.
+## On the pasture between two trips. On arrival (`arrive`) the flock hops for joy, the enemies left
+## run off and no attack comes; the shepherd and the dog stay free. Once the power is chosen
+## (`start`), the lambs old enough grow into sheep (a burst of fluff), then the flock is shorn one
+## sheep at a time (not the lambs nor the rams), left to right, faster and faster: a burst of fluff,
+## the sheep turns shorn, and its wool flies to the counter (`shorn` once all are done). While
+## recruits are bought the wool may grow back as the sheep graze; once the shop is left (`leave`),
+## the next trip starts.
 
 signal shorn
 
@@ -26,12 +28,13 @@ signal shorn
 @export var interval_min: float = 0.03
 
 
-func start() -> void:
+func arrive() -> void:
 	attacks.stopped = true
 	get_tree().call_group("enemy", "scare")
-	get_tree().set_group("shepherd", "resting", true)
-	get_tree().set_group("dog", "resting", true)
 	get_tree().call_group("sheep", "cheer")
+
+
+func start() -> void:
 	_grow_lambs()
 	var flock := get_tree().get_nodes_in_group("sheep").filter(func(sheep: Sheep) -> bool: return not sheep.lamb and not sheep.ram)
 	flock.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.global_position.x < b.global_position.x)
