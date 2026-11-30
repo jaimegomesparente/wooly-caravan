@@ -14,10 +14,12 @@ extends Node2D
 @export var trip_report_scene: PackedScene = preload("res://ui/trip_report.tscn")
 ## Escape pauses the game and shows it (resume, restart run, quit).
 @export var pause_menu_scene: PackedScene = preload("res://ui/pause_menu.tscn")
+## The game's first trip opens on it, over the start pasture (Play, Options, Credits).
+@export var title_menu_scene: PackedScene = preload("res://ui/title_menu.tscn")
 
 @onready var _shepherd: Shepherd = $Shepherd
 @onready var _ground: Ground = $Ground
-@onready var _camera: Camera2D = $FlockCamera
+@onready var _camera: FlockCamera = $FlockCamera
 @onready var _trip: Trip = $Trip
 @onready var _attacks: AttackDirector = $AttackDirector
 @onready var _end_screen: CanvasLayer = $EndScreen
@@ -86,11 +88,31 @@ func _ready() -> void:
 	_trip.finished.connect(_on_trip_finished)
 	_report = trip_report_scene.instantiate() as TripReport
 	add_child(_report)
-	add_child(pause_menu_scene.instantiate())
 	_report.closed.connect(_pasture.show_choice)
 	_shop.bought.connect(_shearing.recruit)
 	_shop.closed.connect(_shearing.leave)
 	_trip.begin(count)
+	_start()
+
+
+## The game's first trip opens on the title menu, zoomed on the shepherd and the dog standing still
+## while the flock grazes; Play zooms back out. Then (or at once) the trip opens, and Escape pauses.
+func _start() -> void:
+	if RunManager.show_title:
+		var camera := _camera
+		get_tree().set_group("shepherd", "resting", true)
+		get_tree().set_group("dog", "resting", true)
+		camera.zoom = Vector2.ONE * camera.title_zoom
+		# No HUD on the title (the dog's first mode would show it).
+		_hud.track([_dog_mode, _trip_label, _wool])
+		var title := title_menu_scene.instantiate() as TitleMenu
+		add_child(title)
+		await title.play_pressed
+		RunManager.show_title = false
+		await camera.zoom_out().finished
+		get_tree().set_group("shepherd", "resting", false)
+		get_tree().set_group("dog", "resting", false)
+	add_child(pause_menu_scene.instantiate())
 	_open_trip()
 
 

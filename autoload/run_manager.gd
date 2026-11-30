@@ -43,6 +43,9 @@ var powers: Array[PowerData] = []
 var map_seed: int = randi()
 ## Wool shorn on the pastures, kept for the whole run.
 var wool: int = 0
+## True until Play is clicked on the title menu: only the game's first trip opens on it, a new run
+## (R, Restart run) starts at once.
+var show_title: bool = true
 
 ## The run's copy of each base settings resource asked for (crook, flock, lamb, dog), by base.
 var _settings: Dictionary[Resource, Resource] = {}

@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/title_menu.gd" id="1_script"]
+[ext_resource type="Script" path="res://ui/volume_bar.gd" id="2_volume"]
+
+[node name="TitleMenu" type="CanvasLayer"]
+layer = 80
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+grow_horizontal = 2
+theme_type_variation = &"HeadingLabel"
+text = "Shepherd"
+horizontal_alignment = 1
+
+[node name="Panels" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_right = -16.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Root/Panels"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Play" type="Button" parent="Root/Panels/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+
+[node name="OptionsButton" type="Button" parent="Root/Panels/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Options"
+
+[node name="CreditsButton" type="Button" parent="Root/Panels/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+
+[node name="Options" type="VBoxContainer" parent="Root/Panels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Volumes" type="GridContainer" parent="Root/Panels/Options"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="VolumeLabel" type="Label" parent="Root/Panels/Options/Volumes"]
+layout_mode = 2
+text = "Volume"
+
+[node name="MasterBar" type="Control" parent="Root/Panels/Options/Volumes"]
+layout_mode = 2
+script = ExtResource("2_volume")
+bus = &"Master"
+
+[node name="MusicLabel" type="Label" parent="Root/Panels/Options/Volumes"]
+layout_mode = 2
+text = "Music"
+
+[node name="MusicBar" type="Control" parent="Root/Panels/Options/Volumes"]
+layout_mode = 2
+script = ExtResource("2_volume")
+bus = &"Music"
+
+[node name="EffectsLabel" type="Label" parent="Root/Panels/Options/Volumes"]
+layout_mode = 2
+text = "Effects"
+
+[node name="EffectsBar" type="Control" parent="Root/Panels/Options/Volumes"]
+layout_mode = 2
+script = ExtResource("2_volume")
+bus = &"Sfx"
+
+[node name="OptionsBack" type="Button" parent="Root/Panels/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+
+[node name="Credits" type="VBoxContainer" parent="Root/Panels"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CreditsTitle" type="Label" parent="Root/Panels/Credits"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="Label" parent="Root/Panels/Credits"]
+layout_mode = 2
+text = "Coming soon"
+horizontal_alignment = 1
+
+[node name="CreditsBack" type="Button" parent="Root/Panels/Credits"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"

@@ -1,3 +1,4 @@
+class_name FlockCamera
 extends Camera2D
 
 ## How far the camera leans from the shepherd toward the flock center (0 = shepherd, 1 = flock).
@@ -13,6 +14,10 @@ extends Camera2D
 @export var zoom_levels: Array[float] = [1.0, 0.75, 0.5, 0.35, 0.25]
 ## A shake (`shake()`, group `camera`) lasts this long (s), its strength fading to nothing.
 @export var shake_time: float = 0.2
+## Zoom on the title menu (the shepherd and the dog close up), and time (s) to zoom back out to 1
+## once Play is clicked (`zoom_out()`).
+@export var title_zoom: float = 2.0
+@export var zoom_out_time: float = 1.0
 
 var _focus: Vector2
 var _zoom_index: int = 0
@@ -32,6 +37,13 @@ func shake(strength: float) -> void:
 		return
 	_shake_strength = strength
 	_shake_timer = shake_time
+
+
+## Zooms from the title zoom back to the normal view.
+func zoom_out() -> Tween:
+	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(self, "zoom", Vector2.ONE, zoom_out_time)
+	return tween
 
 
 func _process(delta: float) -> void:
@@ -81,4 +93,5 @@ func _target() -> Vector2:
 		center += sheep.global_position
 	center /= flock.size()
 	var lean := (center - shepherd.global_position) * flock_bias
-	return shepherd.global_position + lean.limit_length(max_lean)
+	# Zoomed in (title menu), a smaller lean keeps the shepherd near the middle.
+	return shepherd.global_position + lean.limit_length(max_lean / zoom.x)
