@@ -23,7 +23,7 @@ anchor_right = 1.0
 offset_top = 8.0
 grow_horizontal = 2
 theme_type_variation = &"HeadingLabel"
-text = "Shepherd"
+text = "Wooly Caravan"
 horizontal_alignment = 1
 
 [node name="Panels" type="VBoxContainer" parent="Root"]
