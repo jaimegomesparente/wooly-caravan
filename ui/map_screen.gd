@@ -3,8 +3,8 @@ extends CanvasLayer
 ## The run's map (`TripMap`, kept by `RunManager`), read left to right, over a dark veil: the
 ## column the flock stands on at the left, the next ones on its right; the path already walked is
 ## drawn solid, the other links dotted. One of the nodes linked to the current one is clicked, then
-## the screen fades out (`chosen`). It opens before the run's first trip (the game paused while
-## choosing) and after the shop between two trips (the game goes on behind).
+## the screen fades out (`chosen`). It opens after the shop between two trips (the game goes on
+## behind); the run's first trip is not chosen.
 ## Nodes are drawn from `node_sheet` when it is set (a column per kind of node, a row per state:
 ## reachable, walked, other), otherwise as plain shapes; the current and hovered rings, the links
 ## and the veil are drawn in code.
@@ -35,11 +35,11 @@ const FADED := Color(0.96, 0.91, 0.78, 0.35)
 ## Where the current column stands (px from the left), and the spacing (px) between columns.
 @export var first_column_x: float = 40.0
 @export var column_spacing: float = 56.0
-## Height (px) of the top lane, and spacing (px) between lanes; the start node stands in the middle.
+## Height (px) of the top lane, and spacing (px) between lanes; the start pasture and the first
+## trip stand in the middle.
 @export var lane_top: float = 60.0
 @export var lane_spacing: float = 26.0
 
-var _opening: bool = false
 var _closing: bool = false
 var _hovered: Vector2i = Vector2i(-1, -1)
 
@@ -54,13 +54,9 @@ func _ready() -> void:
 	_view.gui_input.connect(_on_view_input)
 
 
-## Shows the map; the game is paused while choosing when `opening` (before the run's first trip).
-func open(opening: bool) -> void:
-	_opening = opening
+func open() -> void:
 	_closing = false
 	_hovered = Vector2i(-1, -1)
-	if opening:
-		get_tree().paused = true
 	_veil.modulate.a = 0.0
 	_view.modulate.a = 0.0
 	_title.modulate.a = 0.0
@@ -102,8 +98,6 @@ func _choose(node: Vector2i) -> void:
 		fade.tween_property(item, ^"modulate:a", 0.0, FADE_TIME)
 	await fade.finished
 	visible = false
-	if _opening:
-		get_tree().paused = false
 	chosen.emit()
 
 

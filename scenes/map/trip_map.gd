@@ -1,7 +1,8 @@
 class_name TripMap
 extends RefCounted
-## The run's map, read left to right and endless: column 0 is the start pasture (one node), column k
-## the trip k, with MIN_NODES to MAX_NODES nodes set on LANES horizontal lanes. Each node links to
+## The run's map, read left to right and endless: column 0 is the start pasture and column 1 the
+## run's first trip (one node each, no choice), column k the trip k, with MIN_NODES to MAX_NODES
+## nodes set on LANES horizontal lanes. Each node links to
 ## one or more nodes of the next column, the links never crossing. Columns are made when first
 ## asked for, each from the run's seed alone, so the same seed always gives the same map.
 
@@ -58,10 +59,10 @@ func reachable(from: Vector2i) -> Array[Vector2i]:
 func _nodes(k: int) -> Array:
 	var rng := _rng(k, 0)
 	var nodes: Array = []
-	if k == 0:
-		var start := MapNode.new()
-		start.lane = -1
-		nodes.append(start)
+	if k <= 1:
+		var single := MapNode.new()
+		single.lane = -1
+		nodes.append(single)
 		return nodes
 	var lanes := range(LANES)
 	for i in lanes.size():

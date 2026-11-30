@@ -4,6 +4,8 @@ extends Node
 ## arrives starts the next one, and between two trips one power is chosen, kept until the run ends. Powers change the run's own copies of the crook, flock and dog settings,
 ## never the base resources. Going from one trip to the next, or to a new run, fades to black and back.
 
+## The run's first trip on the map (`TripMap`): the only node of column 1.
+const FIRST_TRIP := Vector2i(1, 0)
 ## Time (s) of the fade to black, and of the fade back in.
 const FADE_TIME := 0.4
 ## Every power that can be offered.
@@ -42,11 +44,11 @@ var powers: Array[PowerData] = []
 var map_seed: int = randi()
 ## Wool shorn on the pastures, kept for the whole run.
 var wool: int = 0
-## The run's map, the node the flock stands on (column, index; (0, 0) the start pasture) and the
-## nodes it went through, in order.
+## The run's map, the node the flock stands on (column, index; a run starts on the first trip,
+## (1, 0), with no choice) and the nodes it went through, in order, from the start pasture (0, 0).
 var map: TripMap = TripMap.new(map_seed)
-var map_node: Vector2i = Vector2i.ZERO
-var map_path: Array[Vector2i] = [Vector2i.ZERO]
+var map_node: Vector2i = FIRST_TRIP
+var map_path: Array[Vector2i] = [Vector2i.ZERO, FIRST_TRIP]
 ## True until Play is clicked on the title menu: the game's first trip opens on it, and the one
 ## after Return to menu (pause menu); a new run (R, Restart run) starts at once.
 var show_title: bool = true
@@ -79,8 +81,8 @@ func start_run() -> void:
 	_settings.clear()
 	map_seed = randi()
 	map = TripMap.new(map_seed)
-	map_node = Vector2i.ZERO
-	map_path = [Vector2i.ZERO]
+	map_node = FIRST_TRIP
+	map_path = [Vector2i.ZERO, FIRST_TRIP]
 
 
 ## The flock goes on to `node` of the map, the next trip.

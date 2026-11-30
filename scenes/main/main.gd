@@ -91,7 +91,7 @@ func _ready() -> void:
 	add_child(_report)
 	_report.closed.connect(_pasture.show_choice)
 	_shop.bought.connect(_shearing.recruit)
-	_shop.closed.connect(_map.open.bind(false))
+	_shop.closed.connect(_map.open)
 	_trip.begin(count)
 	_start()
 
@@ -117,15 +117,11 @@ func _start() -> void:
 	_open_trip()
 
 
-## A run opens with a power chosen, then its first trip on the map, the game paused; then the
-## trip's banner slides across.
+## A run opens with a power chosen, the game paused; then the trip's banner slides across.
 func _open_trip() -> void:
 	if RunManager.trip == 1 and RunManager.powers.is_empty():
 		_pasture.show_opening()
 		await _pasture.chosen
-	if RunManager.map_node == Vector2i.ZERO:
-		_map.open(true)
-		await _map.chosen
 	_map.chosen.connect(_shearing.leave)
 	_pasture.chosen.connect(_shop.open)
 	var banner := TripBanner.new()
