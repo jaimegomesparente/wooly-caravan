@@ -169,24 +169,25 @@ func _threat(rearmost: Sheep) -> Enemy:
 	return nearest
 
 
-## Runs at the enemy; within bark_distance, stops and barks, and scares it once the bark is over.
-## Gives up when the enemy is no longer a threat (the mode then picks the next state).
+## Runs at the enemy; within bark_distance, stops and barks, scaring it at once, and stands still
+## until the bark is over. Gives up when the enemy is no longer a threat (the mode then picks the
+## next state).
 func _chase() -> void:
-	if not is_instance_valid(_enemy) or not _enemy.is_threat():
-		_stop_chase()
-		return
 	if _barking:
 		_goal = global_position
 		if _sprite.animation != &"bark" or not _sprite.is_playing():
-			_enemy.scare()
 			_bark_cooldown = data.bark_cooldown
 			_stop_chase()
+		return
+	if not is_instance_valid(_enemy) or not _enemy.is_threat():
+		_stop_chase()
 		return
 	_goal = _enemy.global_position
 	if global_position.distance_to(_goal) <= data.bark_distance:
 		_barking = true
 		_goal = global_position
 		play_bark()
+		_enemy.scare()
 
 
 func _stop_chase() -> void:
