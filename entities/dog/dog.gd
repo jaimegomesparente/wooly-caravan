@@ -139,7 +139,7 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 
-## Next mode (Space, through the shepherd): barks, and starts it afresh.
+## Next mode (Space, through the shepherd): starts it afresh.
 func next_mode() -> void:
 	_mode = ((_mode + 1) % Mode.size()) as Mode
 	_state = State.WAIT
@@ -148,7 +148,6 @@ func next_mode() -> void:
 	_flanking = false
 	_enemy = null
 	_barking = false
-	play_bark()
 	_mode_icon_timer = MODE_ICON_TIME
 	mode_changed.emit(MODE_NAMES[_mode])
 
@@ -289,7 +288,7 @@ func _move_to(point: Vector2, delta: float) -> void:
 	move_and_slide()
 
 
-## Plays the bark animation once (mode change, wolf chased), a ring spreading out to the bark's reach
+## Plays the bark animation once (wolf chased), a ring spreading out to the bark's reach
 ## where it stands; moving resumes the usual animations.
 func play_bark() -> void:
 	Sound.play(&"dog_bark", global_position)
