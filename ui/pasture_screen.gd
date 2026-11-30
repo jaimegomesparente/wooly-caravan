@@ -16,9 +16,9 @@ const CARD_SCENE: PackedScene = preload("res://ui/power_card.tscn")
 ## Time (s) of the veil's and the title's fades.
 const FADE_TIME := 0.2
 
-## Delay between two cards coming in, left to right (s): about the length of the `card_reveal`
-## sound, so each card is heard on its own.
-@export var card_stagger: float = 0.5
+## Delay between two cards coming in, left to right (s): long enough for each `card_reveal`
+## sound to be heard on its own.
+@export var card_stagger: float = 0.25
 
 ## True when opened with P during a trip.
 var _testing: bool = false
