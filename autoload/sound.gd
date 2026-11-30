@@ -1,8 +1,8 @@
 extends Node
 ## Sound effects and music (autoload `Sound`), found by name: a sound is added by dropping its file
 ## in the folder, and a name with no file plays nothing.
-## Sound effect `name`: `res://audio/sfx/<name>.wav` (or .ogg, .mp3), or variants `<name>_1`,
-## `<name>_2`... picked at random; played on the Sfx bus, at a place in the world (panned to its side
+## Sound effect `name`: `res://audio/sfx/<name>.wav` (or .ogg, .mp3) and its variants `<name>_1`
+## (or the plain file), `<name>_2`... picked at random; played on the Sfx bus, at a place in the world (panned to its side
 ## of the screen) or in the middle (interface). Music `name`: `res://audio/music/<name>.ogg` (or
 ## .wav, .mp3), looped on the Music bus, crossfaded from the one playing; a music with no file
 ## leaves the one playing on. Settings in `resources/sound_config.tres`.
@@ -125,10 +125,12 @@ func _find(path: String) -> Array:
 	var single := _load(path)
 	if single:
 		found.append(single)
+	# `path_1` may be missing (the plain file standing for it): the variants go on from `path_2`.
 	var number := 1
 	var variant := _load("%s_%d" % [path, number])
-	while variant:
-		found.append(variant)
+	while variant or number == 1:
+		if variant:
+			found.append(variant)
 		number += 1
 		variant = _load("%s_%d" % [path, number])
 	_streams[path] = found
