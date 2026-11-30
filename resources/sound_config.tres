@@ -23,7 +23,7 @@ volume_db = -4.0
 [sub_resource type="Resource" id="sheep_bleat"]
 script = ExtResource("2_tuning")
 name = &"sheep_bleat"
-volume_db = -3.0
+volume_db = -8.0
 
 [sub_resource type="Resource" id="throw"]
 script = ExtResource("2_tuning")
@@ -52,6 +52,18 @@ name = &"cash"
 volume_db = -15.0
 metadata/_custom_type_script = "uid://d3vvf2rvpvpp2"
 
+[sub_resource type="Resource" id="Resource_mq05j"]
+script = ExtResource("2_tuning")
+name = &"pop"
+volume_db = -18.5
+metadata/_custom_type_script = "uid://d3vvf2rvpvpp2"
+
+[sub_resource type="Resource" id="Resource_mctli"]
+script = ExtResource("2_tuning")
+name = &"shear"
+volume_db = -10.0
+metadata/_custom_type_script = "uid://d3vvf2rvpvpp2"
+
 [resource]
 script = ExtResource("1_script")
-sounds = Array[ExtResource("2_tuning")]([SubResource("clod_crumble"), SubResource("die"), SubResource("dog_bark"), SubResource("eagle_scream"), SubResource("sheep_bleat"), SubResource("throw"), SubResource("wolf_howl"), SubResource("Resource_hgwnb"), SubResource("Resource_flikg"), SubResource("Resource_gh37n")])
+sounds = Array[ExtResource("2_tuning")]([SubResource("clod_crumble"), SubResource("die"), SubResource("dog_bark"), SubResource("eagle_scream"), SubResource("sheep_bleat"), SubResource("throw"), SubResource("wolf_howl"), SubResource("Resource_hgwnb"), SubResource("Resource_flikg"), SubResource("Resource_gh37n"), SubResource("Resource_mq05j"), SubResource("Resource_mctli")])

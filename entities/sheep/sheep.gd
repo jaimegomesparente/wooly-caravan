@@ -409,7 +409,7 @@ func join() -> void:
 	add_to_group("sheep")
 	_enter_rest()
 	_joy_timer = JOY_TIME
-	Sound.play(&"stray_join", global_position)
+	Sound.play(&"pop", global_position)
 	joined.emit()
 	for other: Sheep in get_tree().get_nodes_in_group("stray"):
 		if other.stray and other.lamb and other.mother == self:
