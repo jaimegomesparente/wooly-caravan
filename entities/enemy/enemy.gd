@@ -14,6 +14,10 @@ const FLINCH_TIME := 0.12
 const FLINCH_RECOIL := 2.0
 const TINT_SHADER := preload("res://effects/enemy_tint.gdshader")
 const STUN_STARS := preload("res://effects/stun_stars.tscn")
+## Drops of sweat over its head when chased off (CHASED_DROPS) or butted by a ram (BUTT_DROPS).
+const FEAR_DROPS := preload("res://effects/fear_drops.tscn")
+const CHASED_DROPS := 1
+const BUTT_DROPS := 3
 ## Burst of wool where a sheep is lost.
 const LOST_FLUFF := preload("res://effects/wool_fluff.tscn")
 ## Strongest slow from mud (fraction of its speed lost).
@@ -45,6 +49,8 @@ var _mud_slows: int = 0
 ## Time (s) left stunned by a ram's butt: each enemy says what it does meanwhile.
 var _stun_timer: float = 0.0
 var _stars: StunStars
+## The drops of sweat showing, if any (one spurt at a time).
+var _drops: FearDrops
 ## Draws its indicators (`_draw_marks()`) above everything in the world, the night's veil included;
 ## each enemy redraws it every tick.
 var _marks: Node2D
@@ -139,8 +145,10 @@ func hit(direction: Vector2, damage: int = 1, mud_slow: float = 0.0, mud_time: f
 
 
 ## Butted by a ram along `direction`: hit like by a clod; with health left it is also pushed back
-## `push` px and stunned for `stun_time` s, stars circling over its head.
+## `push` px and stunned for `stun_time` s, stars circling over its head. Either way it sweats
+## BUTT_DROPS drops.
 func butted(direction: Vector2, damage: int, push: float, stun_time: float) -> void:
+	_fear(BUTT_DROPS)
 	hit(direction, damage)
 	if health <= 0:
 		return
@@ -191,12 +199,26 @@ func _flash() -> void:
 
 
 ## Chased off (out of health, barked at, made to drop its sheep, sent off when the flock arrives):
-## turns grey, with the sound `die` the first time.
+## turns grey, with the sound `die` and CHASED_DROPS drops of sweat the first time.
 func _chased_off() -> void:
 	if not _chased:
 		_chased = true
 		Sound.play(&"die", global_position)
+		_fear(CHASED_DROPS)
 	_set_tint(&"grey", 1.0)
+
+
+## `count` drops of sweat spurt from its head, unless some are still showing.
+func _fear(count: int) -> void:
+	if _drops != null and is_instance_valid(_drops):
+		return
+	_drops = FEAR_DROPS.instantiate() as FearDrops
+	_drops.count = count
+	_drops.position = head_offset + Vector2(0, -altitude())
+	# Above the night's veil, like the other indicators.
+	_drops.z_as_relative = false
+	_drops.z_index = Night.MARKS_Z
+	add_child(_drops)
 
 
 func _set_tint(parameter: StringName, value: float) -> void:
