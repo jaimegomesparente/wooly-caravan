@@ -181,7 +181,7 @@ func _start_pass() -> void:
 	reset_physics_interpolation()
 	visible = true
 	_state = State.PASS
-	Sound.play(&"eagle_cry", global_position)
+	Sound.play(&"eagle_scream", global_position)
 
 
 func _end_pass() -> void:

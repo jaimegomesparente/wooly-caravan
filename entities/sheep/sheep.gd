@@ -281,7 +281,7 @@ func _temper(direction: float) -> float:
 ## Called by an enemy that grabs this sheep: it leaves the flock until released. Lifted off the
 ## ground (`hang()`), it has no shadow.
 func capture(by: Node2D, lifted: bool = false) -> void:
-	Sound.play(&"sheep_caught", global_position)
+	Sound.play(&"sheep_bleat", global_position)
 	_captor = by
 	if lifted:
 		_shadow.visible = false
