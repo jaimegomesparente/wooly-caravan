@@ -34,6 +34,11 @@ func _ready() -> void:
 		crook = RunManager.settings(crook) as CrookData
 	# Seen through the trees that hide it.
 	get_tree().call_group("forest", "track", self)
+	# The sounds of the world are heard from where he stands (fainter and panned the farther they
+	# are), not from the middle of the screen.
+	var listener := AudioListener2D.new()
+	add_child(listener)
+	listener.make_current()
 
 
 func _physics_process(delta: float) -> void:

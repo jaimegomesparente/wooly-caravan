@@ -2,8 +2,8 @@ extends Node
 ## Sound effects and music (autoload `Sound`), found by name: a sound is added by dropping its file
 ## in the folder, and a name with no file plays nothing.
 ## Sound effect `name`: `res://audio/sfx/<name>.wav` (or .ogg, .mp3) and its variants `<name>_1`
-## (or the plain file), `<name>_2`... picked at random; played on the Sfx bus, at a place in the world (panned to its side
-## of the screen) or in the middle (interface). Music `name`: `res://audio/music/<name>.ogg` (or
+## (or the plain file), `<name>_2`... picked at random; played on the Sfx bus, at a place in the world (heard from the shepherd:
+## fainter the farther, panned to its side) or in the middle (interface). Music `name`: `res://audio/music/<name>.ogg` (or
 ## .wav, .mp3), looped on the Music bus, crossfaded from the one playing; a music with no file
 ## leaves the one playing on. Settings in `resources/sound_config.tres`.
 
@@ -74,6 +74,7 @@ func play(sound_name: StringName, at: Variant = null) -> void:
 		# Its parent is no Node2D: its position is where it is in the world.
 		player_2d.position = at
 		player_2d.max_distance = config.max_distance
+		player_2d.attenuation = config.attenuation
 		player_2d.panning_strength = config.panning_strength
 		player = player_2d
 	else:
