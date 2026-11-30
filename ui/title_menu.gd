@@ -1,9 +1,9 @@
 class_name TitleMenu
 extends CanvasLayer
-## The title menu, over the start pasture of the game's first trip (no veil: the flock grazes
-## behind, the camera zoomed on the shepherd and the dog): Play, Options, Credits. Options swaps the
-## buttons for the player's volumes (`VolumeBar`s, saved at once), Credits for a text; both have
-## Back (or Escape). Play fades the menu out, then `play_pressed`.
+## The title menu, over the start pasture of the run's first trip (no veil: the flock grazes
+## behind, the camera zoomed on the shepherd and the dog): Play, Options, Credits, Quit. Options
+## swaps the buttons for the player's volumes (`VolumeBar`s, saved at once), Credits for a text;
+## both have Back (or Escape). Play fades the menu out, then `play_pressed`.
 
 signal play_pressed
 
@@ -23,6 +23,7 @@ func _ready() -> void:
 	(%Play as Button).pressed.connect(_play)
 	(%OptionsButton as Button).pressed.connect(_show.bind(_options))
 	(%CreditsButton as Button).pressed.connect(_show.bind(_credits))
+	(%Quit as Button).pressed.connect(_quit)
 	(%OptionsBack as Button).pressed.connect(_show.bind(_buttons))
 	(%CreditsBack as Button).pressed.connect(_show.bind(_buttons))
 
@@ -40,6 +41,15 @@ func _show(panel: Control) -> void:
 	Sound.play(&"ui_click")
 	for shown: Control in [_buttons, _options, _credits]:
 		shown.visible = shown == panel
+
+
+
+func _quit() -> void:
+	if _leaving:
+		return
+	_leaving = true
+	Sound.play(&"ui_click")
+	get_tree().quit()
 
 
 func _play() -> void:

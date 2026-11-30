@@ -43,8 +43,8 @@ var powers: Array[PowerData] = []
 var map_seed: int = randi()
 ## Wool shorn on the pastures, kept for the whole run.
 var wool: int = 0
-## True until Play is clicked on the title menu: only the game's first trip opens on it, a new run
-## (R, Restart run) starts at once.
+## True until Play is clicked on the title menu: the game's first trip opens on it, and the one
+## after Return to menu (pause menu); a new run (R, Restart run) starts at once.
 var show_title: bool = true
 
 ## The run's copy of each base settings resource asked for (crook, flock, lamb, dog), by base.
@@ -117,10 +117,12 @@ func go_to_next_trip(saved: int, saved_rams: int, saved_lambs: Array[int]) -> vo
 	_reload()
 
 
-## Fades to black (the game paused on the end screen), starts a new run, then fades back in.
-func restart() -> void:
+## Fades to black (the game paused on the end screen), starts a new run, then fades back in, on
+## the title menu when `to_title`.
+func restart(to_title: bool = false) -> void:
 	await _fade(1.0).finished
 	start_run()
+	show_title = to_title
 	get_tree().paused = false
 	_reload()
 

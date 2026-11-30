@@ -54,10 +54,10 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Restart run"
 
-[node name="Quit" type="Button" parent="Center/Box/Buttons"]
+[node name="ReturnToMenu" type="Button" parent="Center/Box/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Quit"
+text = "Return to menu"
 
 [node name="Settings" type="VBoxContainer" parent="Center/Box"]
 unique_name_in_owner = true
