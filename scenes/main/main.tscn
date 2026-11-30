@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://b0uhtpcy23qha" path="res://entities/sheep/ram.tscn" id="24_ram"]
 [ext_resource type="Script" uid="uid://b85ciapln1cto" path="res://scenes/main/strays.gd" id="25_strays"]
 [ext_resource type="Script" uid="uid://dw2aalc0g3fs2" path="res://scenes/main/night.gd" id="26_night"]
+[ext_resource type="PackedScene" path="res://ui/map_screen.tscn" id="27_map"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wool"]
 atlas = ExtResource("21_items")
@@ -141,3 +142,5 @@ theme_override_font_sizes/font_size = 8
 
 [node name="ShopScreen" parent="." unique_id=1205952366 node_paths=PackedStringArray("counter") instance=ExtResource("23_shop")]
 counter = NodePath("../Hud/Wool")
+
+[node name="MapScreen" parent="." unique_id=1907713245 instance=ExtResource("27_map")]

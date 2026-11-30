@@ -1,10 +1,9 @@
 extends Node
-## State of the run (autoload `RunManager`), kept while the trip scene reloads: a run is TRIPS trips
-## in a row, the flock that arrives starts the next one, and between two trips one power is chosen,
-## kept until the run ends. Powers change the run's own copies of the crook, flock and dog settings,
+## State of the run (autoload `RunManager`), kept while the trip scene reloads: a run is trips in a
+## row, each chosen on the map (`TripMap`), as long as some of the flock is left; the flock that
+## arrives starts the next one, and between two trips one power is chosen, kept until the run ends. Powers change the run's own copies of the crook, flock and dog settings,
 ## never the base resources. Going from one trip to the next, or to a new run, fades to black and back.
 
-const TRIPS := 5
 ## Time (s) of the fade to black, and of the fade back in.
 const FADE_TIME := 0.4
 ## Every power that can be offered.
@@ -43,6 +42,11 @@ var powers: Array[PowerData] = []
 var map_seed: int = randi()
 ## Wool shorn on the pastures, kept for the whole run.
 var wool: int = 0
+## The run's map, the node the flock stands on (column, index; (0, 0) the start pasture) and the
+## nodes it went through, in order.
+var map: TripMap = TripMap.new(map_seed)
+var map_node: Vector2i = Vector2i.ZERO
+var map_path: Array[Vector2i] = [Vector2i.ZERO]
 ## True until Play is clicked on the title menu: the game's first trip opens on it, and the one
 ## after Return to menu (pause menu); a new run (R, Restart run) starts at once.
 var show_title: bool = true
@@ -74,6 +78,15 @@ func start_run() -> void:
 	wool = 0
 	_settings.clear()
 	map_seed = randi()
+	map = TripMap.new(map_seed)
+	map_node = Vector2i.ZERO
+	map_path = [Vector2i.ZERO]
+
+
+## The flock goes on to `node` of the map, the next trip.
+func go_to(node: Vector2i) -> void:
+	map_node = node
+	map_path.append(node)
 
 
 ## Seed of this trip's layout (ground tufts and stones, forest, trail trees): another one each trip.
@@ -95,10 +108,6 @@ func start_flock(count: int, lamb_ratio: float, lamb_grow_trips: Vector2i) -> vo
 ## Trips a new lamb has to make before it grows into a sheep.
 func lamb_trips() -> int:
 	return randi_range(grow_trips.x, grow_trips.y)
-
-
-func is_last_trip() -> bool:
-	return trip >= TRIPS
 
 
 ## The flock that arrived (`saved` sheep, `saved_rams` of them rams, and `saved_lambs`, trips left

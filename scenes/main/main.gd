@@ -25,6 +25,7 @@ extends Node2D
 @onready var _end_screen: CanvasLayer = $EndScreen
 @onready var _pasture: PastureScreen = $PastureScreen
 @onready var _shop: ShopScreen = $ShopScreen
+@onready var _map: MapScreen = $MapScreen
 @onready var _shearing: Shearing = $Shearing
 @onready var _dog_mode: DogModeLabel = $Hud/DogMode
 @onready var _trip_label: Label = $Hud/TripLabel
@@ -80,7 +81,7 @@ func _ready() -> void:
 	_trip.born.connect(_shearing.recruit.bind(&"lamb"))
 	($Strays as Strays).joined.connect(_trip.on_stray_joined)
 
-	_trip_label.text = "Trip %d/%d" % [RunManager.trip, RunManager.TRIPS]
+	_trip_label.text = "Trip %d" % RunManager.trip
 	# The theme's pixel font, at its size.
 	_trip_label.remove_theme_font_size_override(&"font_size")
 	add_child(AimPreview.new())
@@ -90,7 +91,7 @@ func _ready() -> void:
 	add_child(_report)
 	_report.closed.connect(_pasture.show_choice)
 	_shop.bought.connect(_shearing.recruit)
-	_shop.closed.connect(_shearing.leave)
+	_shop.closed.connect(_map.open.bind(false))
 	_trip.begin(count)
 	_start()
 
@@ -116,11 +117,16 @@ func _start() -> void:
 	_open_trip()
 
 
-## A run opens with a power chosen, the game paused; then the trip's banner slides across.
+## A run opens with a power chosen, then its first trip on the map, the game paused; then the
+## trip's banner slides across.
 func _open_trip() -> void:
 	if RunManager.trip == 1 and RunManager.powers.is_empty():
 		_pasture.show_opening()
 		await _pasture.chosen
+	if RunManager.map_node == Vector2i.ZERO:
+		_map.open(true)
+		await _map.chosen
+	_map.chosen.connect(_shearing.leave)
 	_pasture.chosen.connect(_shop.open)
 	var banner := TripBanner.new()
 	add_child(banner)
@@ -128,15 +134,15 @@ func _open_trip() -> void:
 	_hud.flash()
 
 
-## A flock that arrives on the pasture is shorn and shown the trip report, then a power is chosen and
-## recruits bought, unless it was the last trip: the run is then over, as when no sheep is left.
-func _on_trip_finished(arrived: bool, saved: int, _total: int) -> void:
-	if arrived and not RunManager.is_last_trip():
+## A flock that arrives on the pasture is shorn and shown the trip report, then a power is chosen,
+## recruits bought and the next trip picked on the map. The run is over once no sheep is left.
+func _on_trip_finished(arrived: bool, _saved: int, _total: int) -> void:
+	if arrived:
 		Sound.play_music(&"pasture")
 		_hud.pinned = true
 		_shearing.shorn.connect(_report.show_report.bind(_trip), CONNECT_ONE_SHOT)
 		_shearing.start()
 	else:
-		Sound.play_music(&"victory" if arrived else &"defeat")
+		Sound.play_music(&"defeat")
 		get_tree().paused = true
-		_end_screen.show_result(arrived, saved, RunManager.flock_size)
+		_end_screen.show_result(RunManager.trip - 1)

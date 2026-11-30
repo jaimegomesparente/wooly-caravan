@@ -30,7 +30,7 @@ func _ready() -> void:
 
 func show_report(trip: Trip) -> void:
 	_closing = false
-	_title.text = "Trip %d/%d done" % [RunManager.trip, RunManager.TRIPS]
+	_title.text = "Trip %d done" % RunManager.trip
 	_lines = _report_lines(trip)
 	_shown = 0
 	_render()
