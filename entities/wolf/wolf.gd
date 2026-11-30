@@ -88,7 +88,7 @@ func scare() -> void:
 		_let_go()
 	elif is_threat():
 		_leave(data.charge_speed)
-		_set_tint(&"grey", 1.0)
+		_chased_off()
 
 
 func _physics_process(delta: float) -> void:
@@ -279,7 +279,7 @@ func _let_go() -> void:
 	_prey.release()
 	_prey = null
 	_leave(data.charge_speed)
-	_set_tint(&"grey", 1.0)
+	_chased_off()
 
 
 func _leave(speed: float) -> void:

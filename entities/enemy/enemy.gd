@@ -48,6 +48,8 @@ var _stars: StunStars
 ## Draws its indicators (`_draw_marks()`) above everything in the world, the night's veil included;
 ## each enemy redraws it every tick.
 var _marks: Node2D
+## Chased off (grey): its sound played once.
+var _chased: bool = false
 
 
 func _ready() -> void:
@@ -128,7 +130,7 @@ func hit(direction: Vector2, damage: int = 1, mud_slow: float = 0.0, mud_time: f
 		Sound.play(&"enemy_ko", global_position)
 		HitStop.freeze(get_tree(), KO_STOP)
 		get_tree().call_group("camera", "shake", KO_SHAKE)
-		_set_tint(&"grey", 1.0)
+		_chased_off()
 		scare()
 		return
 	Sound.play(&"clod_hit", global_position)
@@ -186,6 +188,15 @@ func _flash() -> void:
 	_set_tint(&"flash", 1.0)
 	if _tint:
 		create_tween().tween_property(_tint, "shader_parameter/flash", 0.0, FLINCH_TIME)
+
+
+## Chased off (out of health, barked at, made to drop its sheep, sent off when the flock arrives):
+## turns grey, with the sound `die` the first time.
+func _chased_off() -> void:
+	if not _chased:
+		_chased = true
+		Sound.play(&"die", global_position)
+	_set_tint(&"grey", 1.0)
 
 
 func _set_tint(parameter: StringName, value: float) -> void:
