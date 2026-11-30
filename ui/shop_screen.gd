@@ -63,7 +63,7 @@ func _buy(card: Button, item: StringName, price: int) -> void:
 	if RunManager.wool < price:
 		_refuse(card)
 		return
-	Sound.play(&"buy")
+	Sound.play(&"cash")
 	RunManager.wool -= price
 	counter.spend(price)
 	bought.emit(item)
