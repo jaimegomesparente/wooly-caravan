@@ -1,10 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/map_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bcuchlax12idt" path="res://art/ui/map/map-Sheet.png" id="2_sheet"]
 
 [node name="MapScreen" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_script")
+sheet = ExtResource("2_sheet")
 
 [node name="Veil" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -23,11 +25,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" type="Label" parent="."]
-anchors_preset = 10
+[node name="Paper" type="Control" parent="View"]
+clip_contents = true
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Rollers" type="Control" parent="View"]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
-offset_top = 12.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme_type_variation = &"TitleLabel"
-text = "Choose the next trip"
-horizontal_alignment = 1
+grow_vertical = 2
+mouse_filter = 2
